@@ -1,11 +1,19 @@
 
+"use strict";
+
 // ==========================================
-// THE HP KITCHEN - PURE VEG RESTAURANT
-// Menu JavaScript
+// THE HP KITCHEN
+// PURE VEGETARIAN RESTAURANT
+// MENU JAVASCRIPT
 // ==========================================
 
+
+// ==========================================
 // MENU DATA
+// ==========================================
+
 const dishes = [
+
     {
         id: 1,
         name: "Paneer Tikka",
@@ -17,6 +25,7 @@ const dishes = [
         popular: true,
         chef: true
     },
+
     {
         id: 2,
         name: "Veg Spring Rolls",
@@ -28,6 +37,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 3,
         name: "Hara Bhara Kebab",
@@ -39,6 +49,7 @@ const dishes = [
         popular: false,
         chef: true
     },
+
     {
         id: 4,
         name: "Veg Manchurian",
@@ -50,6 +61,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 5,
         name: "Paneer Butter Masala",
@@ -61,6 +73,7 @@ const dishes = [
         popular: true,
         chef: true
     },
+
     {
         id: 6,
         name: "Dal Makhani",
@@ -72,6 +85,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 7,
         name: "Veg Biryani",
@@ -83,6 +97,7 @@ const dishes = [
         popular: true,
         chef: true
     },
+
     {
         id: 8,
         name: "Veg Fried Rice",
@@ -94,6 +109,7 @@ const dishes = [
         popular: false,
         chef: false
     },
+
     {
         id: 9,
         name: "White Sauce Pasta",
@@ -105,6 +121,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 10,
         name: "Veg Hakka Noodles",
@@ -116,6 +133,7 @@ const dishes = [
         popular: false,
         chef: true
     },
+
     {
         id: 11,
         name: "Chocolate Brownie",
@@ -127,6 +145,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 12,
         name: "Gulab Jamun",
@@ -138,6 +157,7 @@ const dishes = [
         popular: true,
         chef: false
     },
+
     {
         id: 13,
         name: "Fresh Lime Soda",
@@ -149,6 +169,7 @@ const dishes = [
         popular: false,
         chef: false
     },
+
     {
         id: 14,
         name: "Cold Coffee",
@@ -160,21 +181,8 @@ const dishes = [
         popular: true,
         chef: false
     }
+
 ];
-
-
-// ==========================================
-// DOM ELEMENTS
-// ==========================================
-
-const dishGrid = document.getElementById("dishGrid");
-const categoryList = document.getElementById("categoryList");
-const categoryTitle = document.getElementById("categoryTitle");
-const dishCount = document.getElementById("dishCount");
-const searchInput = document.getElementById("searchInput");
-const emptyMessage = document.getElementById("emptyMessage");
-
-const filterButtons = document.querySelectorAll(".filter-btn");
 
 
 // ==========================================
@@ -191,9 +199,58 @@ const categories = [
     "Beverages"
 ];
 
+
+// ==========================================
+// DOM ELEMENTS
+// ==========================================
+
+const dishGrid = document.getElementById("dishGrid");
+
+const categoryList = document.getElementById("categoryList");
+
+const categoryTitle = document.getElementById("categoryTitle");
+
+const dishCount = document.getElementById("dishCount");
+
+const searchInput = document.getElementById("searchInput");
+
+const emptyMessage = document.getElementById("emptyMessage");
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+
+// ==========================================
+// APPLICATION STATE
+// ==========================================
+
 let activeCategory = "All Dishes";
+
 let activeFilter = "all";
+
 let searchTerm = "";
+
+
+// ==========================================
+// SAFE HTML ESCAPING
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+
+}
 
 
 // ==========================================
@@ -202,14 +259,74 @@ let searchTerm = "";
 
 function renderCategories() {
 
-    categoryList.innerHTML = categories.map(category => `
-        <button
-            class="category-btn ${activeCategory === category ? "active" : ""}"
-            data-category="${category}"
-        >
-            ${category}
-        </button>
-    `).join("");
+    categoryList.innerHTML = categories.map(category => {
+
+        const safeCategory = escapeHTML(category);
+
+        const isActive = activeCategory === category;
+
+        return `
+            <button
+                type="button"
+                class="category-btn ${isActive ? "active" : ""}"
+                data-category="${safeCategory}"
+                aria-pressed="${isActive}"
+            >
+                ${safeCategory}
+            </button>
+        `;
+
+    }).join("");
+
+}
+
+
+// ==========================================
+// FILTER DISHES
+// ==========================================
+
+function getFilteredDishes() {
+
+    return dishes.filter(dish => {
+
+        const matchesCategory =
+            activeCategory === "All Dishes" ||
+            dish.category === activeCategory;
+
+
+        const searchableText = [
+
+            dish.name,
+            dish.description,
+            dish.cuisine,
+            dish.category
+
+        ].join(" ").toLowerCase();
+
+
+        const matchesSearch =
+            searchableText.includes(searchTerm);
+
+
+        const matchesFilter =
+            activeFilter === "all" ||
+            (
+                activeFilter === "popular" &&
+                dish.popular
+            ) ||
+            (
+                activeFilter === "chef" &&
+                dish.chef
+            );
+
+
+        return (
+            matchesCategory &&
+            matchesSearch &&
+            matchesFilter
+        );
+
+    });
 
 }
 
@@ -220,103 +337,129 @@ function renderCategories() {
 
 function renderDishes() {
 
-    let filteredDishes = dishes.filter(dish => {
-
-        const matchesCategory =
-            activeCategory === "All Dishes" ||
-            dish.category === activeCategory;
-
-        const matchesSearch =
-            dish.name.toLowerCase().includes(searchTerm) ||
-            dish.description.toLowerCase().includes(searchTerm) ||
-            dish.cuisine.toLowerCase().includes(searchTerm) ||
-            dish.category.toLowerCase().includes(searchTerm);
-
-        const matchesFilter =
-            activeFilter === "all" ||
-            (activeFilter === "popular" && dish.popular) ||
-            (activeFilter === "chef" && dish.chef);
-
-        return matchesCategory && matchesSearch && matchesFilter;
-
-    });
+    const filteredDishes = getFilteredDishes();
 
 
-    dishGrid.innerHTML = filteredDishes.map(dish => `
+    dishGrid.innerHTML = filteredDishes.map(dish => {
 
-        <article class="dish-card">
+        const name = escapeHTML(dish.name);
 
-            <div class="dish-image">
+        const description = escapeHTML(dish.description);
 
-                <img
-                    src="${dish.image}"
-                    alt="${dish.name}"
-                    loading="lazy"
-                    onerror="this.src='https://placehold.co/600x400/f8f6ef/10291e?text=The+HP+Kitchen'"
-                >
+        const cuisine = escapeHTML(dish.cuisine);
 
-                <div class="veg-indicator">
-                    <span></span>
-                </div>
+        const image = escapeHTML(dish.image);
 
-                ${
-                    dish.chef
-                    ? `<span class="dish-badge">CHEF'S SPECIAL</span>`
-                    : dish.popular
-                    ? `<span class="dish-badge">POPULAR</span>`
-                    : ""
-                }
 
-            </div>
+        let badge = "";
 
-            <div class="dish-info">
+        if (dish.chef) {
 
-                <p class="dish-category">
-                    ${dish.cuisine}
-                </p>
+            badge = `<span class="dish-badge">CHEF'S SPECIAL</span>`;
 
-                <h3 class="dish-name">
-                    ${dish.name}
-                </h3>
+        } else if (dish.popular) {
 
-                <p class="dish-description">
-                    ${dish.description}
-                </p>
+            badge = `<span class="dish-badge">POPULAR</span>`;
 
-                <div class="dish-bottom">
+        }
 
-                    <span class="dish-price">
-                        ₹${dish.price}
-                        <small> / plate</small>
-                    </span>
 
-                    <span class="dish-type">
-                        PURE VEG
-                    </span>
+        return `
+
+            <article class="dish-card">
+
+                <div class="dish-image">
+
+                    <img
+                        src="${image}"
+                        alt="${name}"
+                        loading="lazy"
+                        decoding="async"
+                    >
+
+                    <div class="veg-indicator" aria-label="Vegetarian">
+                        <span></span>
+                    </div>
+
+                    ${badge}
 
                 </div>
 
-            </div>
 
-        </article>
+                <div class="dish-info">
 
-    `).join("");
+                    <p class="dish-category">
+                        ${cuisine}
+                    </p>
+
+                    <h3 class="dish-name">
+                        ${name}
+                    </h3>
+
+                    <p class="dish-description">
+                        ${description}
+                    </p>
+
+                    <div class="dish-bottom">
+
+                        <span class="dish-price">
+                            ₹${dish.price}
+                            <small> / plate</small>
+                        </span>
+
+                        <span class="dish-type">
+                            PURE VEG
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `;
+
+    }).join("");
 
 
     // UPDATE DISH COUNT
 
+    const count = filteredDishes.length;
+
     dishCount.textContent =
-        `${filteredDishes.length} ${filteredDishes.length === 1 ? "Dish" : "Dishes"}`;
+        `${count} ${count === 1 ? "Dish" : "Dishes"}`;
 
 
-    // SHOW EMPTY MESSAGE
+    // EMPTY STATE
 
-    emptyMessage.hidden = filteredDishes.length !== 0;
+    emptyMessage.hidden = count !== 0;
 
-    dishGrid.style.display =
-        filteredDishes.length === 0 ? "none" : "grid";
+    dishGrid.hidden = count === 0;
 
 }
+
+
+// ==========================================
+// IMAGE FALLBACK
+// ==========================================
+
+dishGrid.addEventListener("error", function(event) {
+
+    const image = event.target;
+
+    if (
+        image.tagName === "IMG" &&
+        !image.dataset.fallback
+    ) {
+
+        image.dataset.fallback = "true";
+
+        image.src =
+            "https://placehold.co/600x400/f8f6ef/10291e?text=The+HP+Kitchen";
+
+    }
+
+}, true);
 
 
 // ==========================================
@@ -329,18 +472,21 @@ categoryList.addEventListener("click", function(event) {
 
     if (!button) return;
 
+
     activeCategory = button.dataset.category;
 
     categoryTitle.textContent = activeCategory;
 
+
     renderCategories();
+
     renderDishes();
 
 });
 
 
 // ==========================================
-// SEARCH FUNCTIONALITY
+// SEARCH
 // ==========================================
 
 searchInput.addEventListener("input", function() {
@@ -360,13 +506,27 @@ filterButtons.forEach(button => {
 
     button.addEventListener("click", function() {
 
-        filterButtons.forEach(btn =>
-            btn.classList.remove("active")
-        );
+
+        // UPDATE ACTIVE BUTTON
+
+        filterButtons.forEach(btn => {
+
+            btn.classList.remove("active");
+
+            btn.setAttribute("aria-pressed", "false");
+
+        });
+
 
         this.classList.add("active");
 
+        this.setAttribute("aria-pressed", "true");
+
+
+        // UPDATE FILTER
+
         activeFilter = this.dataset.filter;
+
 
         renderDishes();
 
@@ -388,5 +548,8 @@ function initializeMenu() {
     categoryTitle.textContent = "All Dishes";
 
 }
+
+
+// START APPLICATION
 
 initializeMenu();
