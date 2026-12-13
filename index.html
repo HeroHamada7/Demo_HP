@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10291e">
+
+    <title>The HP Kitchen | Pure Vegetarian Restaurant</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="hero">
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-mark">HP</span>
+            <span>THE HP KITCHEN</span>
+        </a>
+
+        <div class="nav-right">
+            <span class="veg-tag">● PURE VEG</span>
+            <a href="#menu" class="nav-menu">Explore Menu ↓</a>
+        </div>
+    </nav>
+
+    <div class="hero-content">
+        <p class="eyebrow">A CELEBRATION OF VEGETARIAN CUISINE</p>
+
+        <h1>Good Food.<br>
+            <span>Great Memories.</span>
+        </h1>
+
+        <p class="hero-description">
+            Discover an exquisite selection of Indian,
+            Chinese and Continental vegetarian delicacies.
+        </p>
+
+        <a href="#menu" class="gold-button">EXPLORE OUR MENU</a>
+    </div>
+
+    <div class="hero-bottom">
+        <span>100% VEGETARIAN</span>
+        <span>FRESHLY PREPARED</span>
+        <span>MADE WITH LOVE</span>
+    </div>
+
+</header>
+
+
+<main id="menu">
+
+    <section class="menu-intro">
+        <p class="eyebrow">THE HP KITCHEN EXPERIENCE</p>
+        <h2>Our <span>Menu</span></h2>
+        <p>
+            From traditional Indian favourites to global flavours,
+            every dish is crafted to delight.
+        </p>
+    </section>
+
+
+    <section class="menu-controls">
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search your favourite dish..."
+            >
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">
+                All Dishes
+            </button>
+
+            <button class="filter-btn" data-filter="popular">
+                ★ Popular
+            </button>
+
+            <button class="filter-btn" data-filter="chef">
+                Chef's Special
+            </button>
+        </div>
+
+    </section>
+
+
+    <div class="menu-layout">
+
+        <aside class="sidebar">
+            <h3>MENU CATEGORIES</h3>
+            <div id="categoryList"></div>
+        </aside>
+
+        <section class="menu-content">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HANDPICKED FOR YOU</p>
+                    <h2 id="categoryTitle">All Dishes</h2>
+                </div>
+
+                <span id="dishCount"></span>
+            </div>
+
+            <div id="dishGrid" class="dish-grid"></div>
+
+            <div id="emptyMessage" class="empty-message" hidden>
+                <h3>No dishes found</h3>
+                <p>Try searching for another dish.</p>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <span class="logo-mark">HP</span>
+        <h2>THE HP KITCHEN</h2>
+        <p>Good Food. Great Memories.</p>
+    </div>
+
+    <div class="footer-info">
+        <p>PURE VEGETARIAN CUISINE</p>
+        <p>Indian • Chinese • Continental</p>
+        <p class="copyright">
+            © 2026 The HP Kitchen. All Rights Reserved.
+        </p>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
